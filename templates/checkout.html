@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Velvet Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="reservation-section">
+        <h1>Complete Your Order</h1>
+        <p>Thank you for choosing The Velvet Table.</p>
+
+        <form class="reservation-form" id="checkout-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="customer-name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="customer-phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="customer-email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea id="customer-address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="payment-method" required>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Order Total</label>
+                <h2 id="checkout-total">₹0</h2>
+            </div>
+
+            <button type="submit" class="gold-button">
+                Place Order
+            </button>
+        </form>
+    </section>
+
+    <script src="{{ url_for('static', filename='checkout.js') }}"></script>
+</body>
+</html>

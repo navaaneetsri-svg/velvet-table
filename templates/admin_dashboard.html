@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Velvet Table</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .order-card {
+            background: #191816;
+            border: 1px solid rgba(201,164,92,0.3);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .order-card h3 {
+            color: #c9a45c;
+        }
+
+        .order-items {
+            padding: 15px;
+            background: #10100f;
+            margin: 15px 0;
+        }
+
+        .order-card select {
+            padding: 10px;
+            background: #10100f;
+            color: white;
+            border: 1px solid #c9a45c;
+        }
+
+        .status {
+            color: #e5c98b;
+            font-weight: bold;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 40px;
+            background: #191816;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <div class="admin-top">
+        <div>
+            <h1>Velvet Table</h1>
+            <p>Restaurant Admin Dashboard</p>
+        </div>
+
+        <a href="{{ url_for('admin_logout') }}" class="gold-button">
+    Logout
+</a>
+    </div>
+
+    <h2>Customer Orders ({{ orders|length }})</h2>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <h3>Order #{{ order.id }}</h3>
+
+            <p><strong>Customer:</strong> {{ order.name }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            <p><strong>Email:</strong> {{ order.email }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+            <p><strong>Date:</strong> {{ order.created_at }}</p>
+
+            <div class="order-items">
+                <h4>Ordered Items</h4>
+
+                {% for item in order["items"] %}
+                    <p>
+                        {{ item.item_name }} × {{ item.quantity }}
+                        — ₹{{ item.price * item.quantity }}
+                    </p>
+                {% endfor %}
+            </div>
+
+            
+            <h3>Total: ₹{{ order.total }}</h3>
+
+            <p>
+            Payment: {{ order.payment }}
+            </p>
+
+            <p class="status">
+                Current Status: {{ order.status }}
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('update_order_status', order_id=order.id) }}">
+
+                <label for="status-{{ order.id }}">Update Order Status:</label>
+
+                <select name="status" id="status-{{ order.id }}">
+                    <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Preparing" {% if order.status == 'Preparing' %}selected{% endif %}>Preparing</option>
+                    <option value="Ready" {% if order.status == 'Ready' %}selected{% endif %}>Ready</option>
+                    <option value="Delivered" {% if order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                    <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+
+                <button type="submit" class="gold-button">
+                    Update Status
+                </button>
+            </form>
+
+            
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+            <h3>No orders yet</h3>
+            <p>Customer orders will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

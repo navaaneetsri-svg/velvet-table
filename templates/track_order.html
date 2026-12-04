@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Velvet Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .tracking-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 30px;
+            background: #191816;
+            border: 1px solid #c9a45c;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .tracking-container h1 {
+            color: #c9a45c;
+        }
+
+        .tracking-container input {
+            width: 85%;
+            padding: 14px;
+            margin: 20px 0;
+            background: #10100f;
+            color: white;
+            border: 1px solid #c9a45c;
+            border-radius: 6px;
+        }
+
+        .tracking-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #10100f;
+            border-radius: 10px;
+        }
+
+        .tracking-status {
+            color: #e5c98b;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tracking-container">
+        <h1>Velvet Table</h1>
+        <h2>Track Your Order</h2>
+
+        <p>Enter your Order ID to check your order status.</p>
+
+        <form method="POST" action="/track-order">
+
+            <input
+                type="number"
+                name="order_id"
+                placeholder="Enter Order ID"
+                min="1"
+                required
+            >
+
+            <input
+            type="tel"
+            name="phone"
+            placeholder="Enter your registered phone number"
+            required
+            >
+
+            <button type="submit" class="gold-button">
+                Track Order
+            </button>
+
+        </form>
+
+        {% if order %}
+        <div class="tracking-result">
+            <h3>Order #{{ order.id }}</h3>
+            <p>Total: ₹{{ order.total }}</p>
+            <p>Order Status:</p>
+            <div class="tracking-status">{{ order.status }}</div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

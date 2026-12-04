@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Velvet Table</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .receipt-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #191816;
+            border: 1px solid #c9a45c;
+            border-radius: 15px;
+        }
+
+        .success-heading {
+            text-align: center;
+            color: #c9a45c;
+            margin-bottom: 30px;
+        }
+
+        .receipt-details {
+            background: #10100f;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .receipt-details p {
+            margin: 12px 0;
+        }
+
+        .receipt-items {
+            margin: 25px 0;
+        }
+
+        .receipt-items p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid #39342b;
+            padding: 12px 0;
+        }
+
+        .receipt-total {
+            text-align: right;
+            color: #c9a45c;
+            font-size: 24px;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt-container">
+
+    <div class="success-heading">
+        <h1>✓ Order Confirmed!</h1>
+        <p>Thank you for choosing Velvet Table.</p>
+        <p>Your order has been received successfully.</p>
+    </div>
+
+    <div class="receipt-details">
+        <h2>Order Details</h2>
+
+        <p><strong>Order ID:</strong> #{{ order.id }}</p>
+        <p><strong>Customer:</strong> {{ order.name }}</p>
+        <p><strong>Phone:</strong> {{ order.phone }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Payment:</strong> {{ order.payment }}</p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+    </div>
+
+    <div class="receipt-items">
+        <h2>Your Items</h2>
+
+        {% for item in items %}
+        <p>
+            <span>{{ item.item_name }} × {{ item.quantity }}</span>
+            <strong>₹{{ item.price * item.quantity }}</strong>
+        </p>
+        {% endfor %}
+    </div>
+
+    <h2 class="receipt-total">
+        Total: ₹{{ order.total }}
+    </h2>
+
+    <div class="receipt-actions">
+        <a href="/" class="gold-button">Back to Home</a>
+        <a href="/track-order" class="gold-button">Track Order</a>
+        <button onclick="window.print()" class="gold-button">
+            Print Receipt
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>
